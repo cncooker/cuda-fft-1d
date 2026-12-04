@@ -3,7 +3,10 @@ project(cuda_fft_1d LANGUAGES CXX CUDA)
 
 find_package(CUDAToolkit REQUIRED)
 
-add_library(cuda_fft STATIC src/fft.cu)
+add_library(cuda_fft STATIC
+    src/fft.cu
+    src/plan.cu
+)
 target_include_directories(cuda_fft PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
 )
